@@ -160,9 +160,8 @@ final class BodyScanStore: ObservableObject {
         defer { importingShared = false }
         for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) {
             if let image = UIImage(contentsOfFile: file.path) {
-                let boxes = await FitdaysReader.boxes(in: image)
                 let when = (try? file.resourceValues(forKeys: [.creationDateKey]).creationDate) ?? Date()
-                if let scan = FitdaysReader.parse(boxes, fallbackDate: when) { add(scan) }
+                if let scan = await FitdaysReader.read(image, fallbackDate: when) { add(scan) }
             }
             try? FileManager.default.removeItem(at: file)
         }
@@ -332,15 +331,7 @@ enum FitdaysReader {
         // in the same order (Left Arm, Right Arm, Trunk, Left Leg, Right Leg), first for Muscle then
         // for Fat, so read those lines in order. (The part names themselves often come out with the
         // little icon glued on, e.g. "G Left Arm", so they're only used as a back-up.)
-        let segmentRows = rowFrames(boxes).filter { row in
-            let line = row.text
-            let l = line.lowercased()
-            let hasStatus = ["standard", "high", "low", "excellent", "insufficient", "normal", "标准", "偏高", "偏低", "正常", "不足"]
-                .contains { l.contains($0) }
-            // the % isn't required here: it's sometimes read on a slightly different line
-            return hasStatus
-                && line.range(of: #"\d+(?:\.\d+)?\s*kg"#, options: [.regularExpression, .caseInsensitive]) != nil
-        }
+        let segmentRows = segmentRowFrames(boxes)
         let order = BodySegment.allCases
         for (i, row) in segmentRows.prefix(10).enumerated() {
             var v = segmentValue(row.text)
@@ -401,6 +392,78 @@ enum FitdaysReader {
 
     /// Text grouped into lines (left to right), top to bottom.
     static func rows(_ boxes: [Box]) -> [String] { rowFrames(boxes).map(\.text) }
+
+    /// The "• Standard | 2.4kg | 107.5%" lines, top to bottom (5 for Muscle, then 5 for Fat).
+    static func segmentRowFrames(_ boxes: [Box]) -> [Row] {
+        rowFrames(boxes).filter { row in
+            let l = row.text.lowercased()
+            let hasStatus = ["standard", "high", "low", "excellent", "insufficient", "normal", "标准", "偏高", "偏低", "正常", "不足"]
+                .contains { l.contains($0) }
+            // the % isn't required here: it's sometimes read on a slightly different line
+            return hasStatus
+                && row.text.range(of: #"\d+(?:\.\d+)?\s*kg"#, options: [.regularExpression, .caseInsensitive]) != nil
+        }
+    }
+
+    /// Reads a report image: all the text, then a sharper second look at any body-part %
+    /// that couldn't be read the first time.
+    static func read(_ image: UIImage, fallbackDate: Date) async -> BodyScan? {
+        let found = await boxes(in: image)
+        guard var scan = parse(found, fallbackDate: fallbackDate) else { return nil }
+        guard let cg = image.cgImage else { return scan }
+        let rows = segmentRowFrames(found)
+        let order = BodySegment.allCases
+        for (i, row) in rows.prefix(10).enumerated() {
+            let seg = order[i % 5]
+            let muscle = i < 5
+            guard let v = muscle ? scan.muscle[seg] : scan.fat[seg], v.percent == nil || v.estimated == true else { continue }
+            if let p = await zoomedPercent(cg, row: row) {
+                var fixed = v
+                fixed.percent = p
+                fixed.estimated = nil
+                if muscle { scan.muscle[seg] = fixed } else { scan.fat[seg] = fixed }
+            }
+        }
+        return scan
+    }
+
+    /// Crops the right half of one line, enlarges it 3×, and reads just the % there.
+    private static func zoomedPercent(_ cg: CGImage, row: Row) async -> Double? {
+        await Task.detached(priority: .userInitiated) { () -> Double? in
+            let W = CGFloat(cg.width), H = CGFloat(cg.height)
+            let h = max(row.maxY - row.minY, 10)
+            let rect = CGRect(x: W * 0.5, y: max(0, row.minY - h * 0.7), width: W * 0.5,
+                              height: min(H - max(0, row.minY - h * 0.7), h * 2.4)).integral
+            guard rect.width > 4, rect.height > 4, let crop = cg.cropping(to: rect) else { return nil }
+            let scale: CGFloat = 3
+            let size = CGSize(width: rect.width * scale, height: rect.height * scale)
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            let big = UIGraphicsImageRenderer(size: size, format: format).image { ctx in
+                UIColor.white.setFill(); ctx.fill(CGRect(origin: .zero, size: size))
+                UIImage(cgImage: crop).draw(in: CGRect(origin: .zero, size: size))
+            }
+            guard let bigCG = big.cgImage else { return nil }
+            let request = VNRecognizeTextRequest()
+            request.recognitionLevel = .accurate
+            request.usesLanguageCorrection = false
+            request.recognitionLanguages = ["en-US"]
+            try? VNImageRequestHandler(cgImage: bigCG, options: [:]).perform([request])
+            let text = (request.results ?? [])
+                .sorted { $0.boundingBox.minX < $1.boundingBox.minX }
+                .compactMap { $0.topCandidates(1).first?.string }
+                .joined(separator: " ")
+            // the number right before the %; "2.4kg" in the crop is skipped
+            let afterKg = text.range(of: #"kg"#, options: .caseInsensitive).map { String(text[$0.upperBound...]) } ?? text
+            guard let pct = afterKg.firstIndex(of: "%") else { return nil }
+            let digits = String(afterKg[..<pct].map { $0 == "O" || $0 == "o" ? "0" : $0 }
+                .filter { $0.isNumber || $0 == "." })
+            var parts = digits.split(separator: ".", omittingEmptySubsequences: true)
+            if parts.count > 2 { parts = [parts.dropLast().joined()[...], parts.last!] }
+            guard let p = Double(parts.joined(separator: ".")), (20...600).contains(p) else { return nil }
+            return p
+        }.value
+    }
 
     struct Row { let text: String; let minY: CGFloat; let maxY: CGFloat }
 
@@ -793,8 +856,7 @@ struct BodyCompositionCard: View {
         guard let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
             message = "Couldn't open that image."; return
         }
-        let boxes = await FitdaysReader.boxes(in: image)
-        guard let scan = FitdaysReader.parse(boxes, fallbackDate: Date()) else {
+        guard let scan = await FitdaysReader.read(image, fallbackDate: Date()) else {
             message = "That doesn't look like a Fitdays report. Use Share → Save Image in Fitdays."; return
         }
         store.add(scan)
