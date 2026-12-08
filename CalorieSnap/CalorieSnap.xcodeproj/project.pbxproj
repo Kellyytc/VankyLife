@@ -1,0 +1,743 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A268ED7B308926BF004F8D38 /* KellyLifeShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A268ED71308926BF004F8D38 /* KellyLifeShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A29E20E13092E73B00D9A005 /* KellyLifeIntents.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = A29E20D83092E73B00D9A005 /* KellyLifeIntents.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A268ED79308926BF004F8D38 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2DC818F2FDDEE1B0073808B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A268ED70308926BF004F8D38;
+			remoteInfo = KellyLifeShare;
+		};
+		A29E20DF3092E73B00D9A005 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A2DC818F2FDDEE1B0073808B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A29E20D73092E73B00D9A005;
+			remoteInfo = KellyLifeIntents;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A268ED80308926BF004F8D38 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A268ED7B308926BF004F8D38 /* KellyLifeShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A29E20E23092E73B00D9A005 /* Embed ExtensionKit Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				A29E20E13092E73B00D9A005 /* KellyLifeIntents.appex in Embed ExtensionKit Extensions */,
+			);
+			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A268ED71308926BF004F8D38 /* KellyLifeShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = KellyLifeShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A29E20D83092E73B00D9A005 /* KellyLifeIntents.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = KellyLifeIntents.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2DC81972FDDEE1B0073808B /* CalorieSnap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CalorieSnap.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A268ED7F308926BF004F8D38 /* Exceptions for "KellyLifeShare" folder in "KellyLifeShare" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"/Localized: MainInterface.storyboard",
+				Info.plist,
+			);
+			target = A268ED70308926BF004F8D38 /* KellyLifeShare */;
+		};
+		A29E20E63092E73B00D9A005 /* Exceptions for "KellyLifeIntents" folder in "KellyLifeIntents" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A29E20D73092E73B00D9A005 /* KellyLifeIntents */;
+		};
+		A29E214730951BC700D9A005 /* Exceptions for "CalorieSnap" folder in "CalorieSnap" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A2DC81962FDDEE1B0073808B /* CalorieSnap */;
+		};
+		A29E214830951BC700D9A005 /* Exceptions for "CalorieSnap" folder in "KellyLifeShare" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ReceiptParser.swift,
+				ReceiptStore.swift,
+			);
+			target = A268ED70308926BF004F8D38 /* KellyLifeShare */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A268ED72308926BF004F8D38 /* KellyLifeShare */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A268ED7F308926BF004F8D38 /* Exceptions for "KellyLifeShare" folder in "KellyLifeShare" target */,
+			);
+			path = KellyLifeShare;
+			sourceTree = "<group>";
+		};
+		A29E20D93092E73B00D9A005 /* KellyLifeIntents */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A29E20E63092E73B00D9A005 /* Exceptions for "KellyLifeIntents" folder in "KellyLifeIntents" target */,
+			);
+			path = KellyLifeIntents;
+			sourceTree = "<group>";
+		};
+		A29E213030951BC600D9A005 /* CalorieSnap */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A29E214730951BC700D9A005 /* Exceptions for "CalorieSnap" folder in "CalorieSnap" target */,
+				A29E214830951BC700D9A005 /* Exceptions for "CalorieSnap" folder in "KellyLifeShare" target */,
+			);
+			path = CalorieSnap;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A268ED6E308926BF004F8D38 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A29E20D53092E73B00D9A005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2DC81942FDDEE1B0073808B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A2DC818E2FDDEE1B0073808B = {
+			isa = PBXGroup;
+			children = (
+				A29E213030951BC600D9A005 /* CalorieSnap */,
+				A268ED72308926BF004F8D38 /* KellyLifeShare */,
+				A29E20D93092E73B00D9A005 /* KellyLifeIntents */,
+				A2DC81982FDDEE1B0073808B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A2DC81982FDDEE1B0073808B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A2DC81972FDDEE1B0073808B /* CalorieSnap.app */,
+				A268ED71308926BF004F8D38 /* KellyLifeShare.appex */,
+				A29E20D83092E73B00D9A005 /* KellyLifeIntents.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A268ED70308926BF004F8D38 /* KellyLifeShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A268ED7C308926BF004F8D38 /* Build configuration list for PBXNativeTarget "KellyLifeShare" */;
+			buildPhases = (
+				A268ED6D308926BF004F8D38 /* Sources */,
+				A268ED6E308926BF004F8D38 /* Frameworks */,
+				A268ED6F308926BF004F8D38 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A268ED72308926BF004F8D38 /* KellyLifeShare */,
+			);
+			name = KellyLifeShare;
+			packageProductDependencies = (
+			);
+			productName = KellyLifeShare;
+			productReference = A268ED71308926BF004F8D38 /* KellyLifeShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A29E20D73092E73B00D9A005 /* KellyLifeIntents */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A29E20E53092E73B00D9A005 /* Build configuration list for PBXNativeTarget "KellyLifeIntents" */;
+			buildPhases = (
+				A29E20D43092E73B00D9A005 /* Sources */,
+				A29E20D53092E73B00D9A005 /* Frameworks */,
+				A29E20D63092E73B00D9A005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A29E20D93092E73B00D9A005 /* KellyLifeIntents */,
+			);
+			name = KellyLifeIntents;
+			packageProductDependencies = (
+			);
+			productName = KellyLifeIntents;
+			productReference = A29E20D83092E73B00D9A005 /* KellyLifeIntents.appex */;
+			productType = "com.apple.product-type.extensionkit-extension";
+		};
+		A2DC81962FDDEE1B0073808B /* CalorieSnap */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2DC81A22FDDEE1C0073808B /* Build configuration list for PBXNativeTarget "CalorieSnap" */;
+			buildPhases = (
+				A2DC81932FDDEE1B0073808B /* Sources */,
+				A2DC81942FDDEE1B0073808B /* Frameworks */,
+				A2DC81952FDDEE1B0073808B /* Resources */,
+				A268ED80308926BF004F8D38 /* Embed Foundation Extensions */,
+				A29E20E23092E73B00D9A005 /* Embed ExtensionKit Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A268ED7A308926BF004F8D38 /* PBXTargetDependency */,
+				A29E20E03092E73B00D9A005 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A29E213030951BC600D9A005 /* CalorieSnap */,
+			);
+			name = CalorieSnap;
+			packageProductDependencies = (
+			);
+			productName = CalorieSnap;
+			productReference = A2DC81972FDDEE1B0073808B /* CalorieSnap.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A2DC818F2FDDEE1B0073808B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					A268ED70308926BF004F8D38 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					A29E20D73092E73B00D9A005 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					A2DC81962FDDEE1B0073808B = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = A2DC81922FDDEE1B0073808B /* Build configuration list for PBXProject "CalorieSnap" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A2DC818E2FDDEE1B0073808B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A2DC81982FDDEE1B0073808B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A2DC81962FDDEE1B0073808B /* CalorieSnap */,
+				A268ED70308926BF004F8D38 /* KellyLifeShare */,
+				A29E20D73092E73B00D9A005 /* KellyLifeIntents */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A268ED6F308926BF004F8D38 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A29E20D63092E73B00D9A005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2DC81952FDDEE1B0073808B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A268ED6D308926BF004F8D38 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A29E20D43092E73B00D9A005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2DC81932FDDEE1B0073808B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A268ED7A308926BF004F8D38 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A268ED70308926BF004F8D38 /* KellyLifeShare */;
+			targetProxy = A268ED79308926BF004F8D38 /* PBXContainerItemProxy */;
+		};
+		A29E20E03092E73B00D9A005 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A29E20D73092E73B00D9A005 /* KellyLifeIntents */;
+			targetProxy = A29E20DF3092E73B00D9A005 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A268ED7D308926BF004F8D38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KellyLifeShare/KellyLifeShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KellyLifeShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KellyLifeShare;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelly.CalorieSnap.KellyLifeShare;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A268ED7E308926BF004F8D38 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KellyLifeShare/KellyLifeShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KellyLifeShare/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KellyLifeShare;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelly.CalorieSnap.KellyLifeShare;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A29E20E33092E73B00D9A005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KellyLifeIntents/KellyLifeIntents.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KellyLifeIntents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KellyLifeIntents;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelly.CalorieSnap.KellyLifeIntents;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A29E20E43092E73B00D9A005 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = KellyLifeIntents/KellyLifeIntents.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KellyLifeIntents/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = KellyLifeIntents;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelly.CalorieSnap.KellyLifeIntents;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A2DC81A02FDDEE1C0073808B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A2DC81A12FDDEE1C0073808B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		A2DC81A32FDDEE1C0073808B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CalorieSnap/CalorieSnap.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CalorieSnap/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vanky Life";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "CalorieSnap needs access to read and add events to your Apple Calendar";
+				INFOPLIST_KEY_NSCameraUsageDescription = "CalorieSnap needs camera access to photograph your food";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock Kelly Life with Face ID to keep your personal information private.";
+				INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription = "CalorieSnap reads your health records to improve your goals";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "CalorieSnap reads your steps, sleep and activity data";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Kelly Life finds the nearest stores on your shopping lists as you move around.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kelly Life uses your location to remind you when you’re near a store on your shopping list.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "CalorieSnap needs photo access to log meals from your library";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelly.CalorieSnap;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Debug;
+		};
+		A2DC81A42FDDEE1C0073808B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CalorieSnap/CalorieSnap.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NG6FM3A4T2;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = CalorieSnap/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Vanky Life";
+				INFOPLIST_KEY_NSCalendarsUsageDescription = "CalorieSnap needs access to read and add events to your Apple Calendar";
+				INFOPLIST_KEY_NSCameraUsageDescription = "CalorieSnap needs camera access to photograph your food";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock Kelly Life with Face ID to keep your personal information private.";
+				INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription = "CalorieSnap reads your health records to improve your goals";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "CalorieSnap reads your steps, sleep and activity data";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Kelly Life finds the nearest stores on your shopping lists as you move around.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Kelly Life uses your location to remind you when you’re near a store on your shopping list.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "CalorieSnap needs photo access to log meals from your library";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kelly.CalorieSnap;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 26.5;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A268ED7C308926BF004F8D38 /* Build configuration list for PBXNativeTarget "KellyLifeShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A268ED7D308926BF004F8D38 /* Debug */,
+				A268ED7E308926BF004F8D38 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A29E20E53092E73B00D9A005 /* Build configuration list for PBXNativeTarget "KellyLifeIntents" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A29E20E33092E73B00D9A005 /* Debug */,
+				A29E20E43092E73B00D9A005 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A2DC81922FDDEE1B0073808B /* Build configuration list for PBXProject "CalorieSnap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2DC81A02FDDEE1C0073808B /* Debug */,
+				A2DC81A12FDDEE1C0073808B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A2DC81A22FDDEE1C0073808B /* Build configuration list for PBXNativeTarget "CalorieSnap" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2DC81A32FDDEE1C0073808B /* Debug */,
+				A2DC81A42FDDEE1C0073808B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A2DC818F2FDDEE1B0073808B /* Project object */;
+}
